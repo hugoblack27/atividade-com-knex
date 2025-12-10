@@ -1,0 +1,24 @@
+CREATE TABLE dados_empresa (
+    id SERIAL PRIMARY KEY,
+    produtos VARCHAR(255),
+    usuarios VARCHAR(255),
+    clientes VARCHAR(255),
+    vendas INTEGER,
+    fornecedores VARCHAR(255),
+    funcionarios VARCHAR(255)
+);
+
+INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
+VALUES ('Notebook Gamer', 'joao.silva', 'Carlos Mendes', 12, 'TechPlus', 'Marcos Andrade');
+
+INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
+VALUES ('Smartphone X200', 'maria.lima', 'Ana Souza', 30, 'MobileMaster', 'Fernanda Rocha');
+
+INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
+VALUES ('Headset Pro', 'lucas.santos', 'Bruno Faria', 8, 'AudioMax', 'Ricardo Alves');
+
+INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
+VALUES ('Monitor 4K', 'patricia.melo', 'Juliana Costa', 15, 'VisionTech', 'Sofia Martins');
+
+INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
+VALUES ('Teclado Mecânico', 'andre.oliveira', 'Rafael Dias', 22, 'KeyFactory', 'Gabriel Torres');
