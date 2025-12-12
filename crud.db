@@ -1,24 +1,87 @@
-CREATE TABLE dados_empresa (
-    id SERIAL PRIMARY KEY,
-    produtos VARCHAR(255),
-    usuarios VARCHAR(255),
-    clientes VARCHAR(255),
-    vendas INTEGER,
-    fornecedores VARCHAR(255),
-    funcionarios VARCHAR(255)
+CREATE TABLE produtos (
+    codProd INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
 );
 
-INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
-VALUES ('Notebook Gamer', 'joao.silva', 'Carlos Mendes', 12, 'TechPlus', 'Marcos Andrade');
+CREATE TABLE usuarios (
+    codUsu INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
+);
 
-INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
-VALUES ('Smartphone X200', 'maria.lima', 'Ana Souza', 30, 'MobileMaster', 'Fernanda Rocha');
+CREATE TABLE clientes (
+    codCli INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
+);
 
-INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
-VALUES ('Headset Pro', 'lucas.santos', 'Bruno Faria', 8, 'AudioMax', 'Ricardo Alves');
+CREATE TABLE fornecedores (
+    codForn INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
+);
 
-INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
-VALUES ('Monitor 4K', 'patricia.melo', 'Juliana Costa', 15, 'VisionTech', 'Sofia Martins');
+CREATE TABLE funcionarios (
+    codFunc INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
+);
 
-INSERT INTO dados_empresa (produtos, usuarios, clientes, vendas, fornecedores, funcionarios)
-VALUES ('Teclado Mecânico', 'andre.oliveira', 'Rafael Dias', 22, 'KeyFactory', 'Gabriel Torres');
+CREATE TABLE vendas (
+    codVend INT AUTO_INCREMENT PRIMARY KEY,
+    codProd INT NOT NULL,
+    codCli INT NOT NULL,
+    quantidade INT NOT NULL,
+    FOREIGN KEY (codProd) REFERENCES produtos(codProd),
+    FOREIGN KEY (codCli) REFERENCES clientes(codCli)
+);
+
+INSERT INTO produtos (nome) VALUES
+('Notebook Dell Inspiron'),
+('Smartphone Samsung Galaxy S23'),
+('Teclado Mecânico Razer');
+
+INSERT INTO usuarios (nome, email) VALUES
+('Carlos Silva', 'carlos.silva@email.com'),
+('Ana Pereira', 'ana.pereira@email.com'),
+('Marcos Oliveira', 'marcos.oliveira@email.com');
+
+INSERT INTO clientes (nome, email) VALUES
+('Loja Tech', 'contato@lojatech.com'),
+('Distribuidora Alfa', 'vendas@distribuidor alfa.com'),
+('Mercado Central', 'contato@mercadocentral.com');
+
+INSERT INTO fornecedores (nome, email) VALUES
+('Dell Brasil', 'contato@dell.com.br'),
+('Samsung Eletrônicos', 'contato@samsung.com.br'),
+('Razer Store', 'vendas@razer.com');
+
+INSERT INTO funcionarios (nome, email) VALUES
+('Lucas Fernandes', 'lucas.fernandes@empresa.com'),
+('Beatriz Costa', 'beatriz.costa@empresa.com'),
+('Fernando Lima', 'fernando.lima@empresa.com');
+
+INSERT INTO vendas (codProd, codCli, quantidade) VALUES
+(1, 1, 3),
+(3, 2, 10),
+(2, 3, 5);
+
+--
+SELECT * FROM produtos;
+SELECT * FROM usuarios;
+SELECT * FROM clientes;
+SELECT * FROM vendas;
+SELECT * FROM fornecedores;
+SELECT * FROM funcionarios;
+
+
+UPDATE produtos SET nome = 'Notebook HP' WHERE codProd = 1;
+UPDATE usuarios SET nome = 'João Pedro Silva', email = 'joao.pedro@email.com' WHERE codUsu = 1;
+UPDATE clientes SET nome = 'Carlos Eduardo Souza', email = 'carlos.eduardo@email.com' WHERE codCli = 1;
+UPDATE vendas SET quantidade = 7, nome = 'Notebook HP' WHERE codVend = 1;
+UPDATE fornecedores SET nome = 'TechDistribuidora Ltda', email = 'contato@techdistribuidora.com' WHERE codForn = 1;
+UPDATE funcionarios SET nome = 'Paulo Henrique Santos', email = 'paulo.h.santos@empresa.com' WHERE codFunc = 1;
+
+DELETE FROM produtos WHERE codProd = 1;
+DELETE FROM usuarios WHERE codUsu = 3;
+DELETE FROM clientes WHERE codCli = 1;
