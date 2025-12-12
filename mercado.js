@@ -1,30 +1,30 @@
 export async function criarTabela(conexao) {
     await conexao.schema.createTable("produtos", tabela => {
-        tabela.increments("codProd");
+        tabela.increments("codProd").primary().usingned().notNullable();
         tabela.string("nome");
     });
     await conexao.schema.createTable("usuarios", tabela => {
-        tabela.increments("codUsu");
+        tabela.increments("codUsu").primary().usingned().notNullable();
         tabela.string("nome");
         tabela.string("email");
     });
     await conexao.schema.createTable("clientes", tabela => {
-        tabela.increments("codCli");
+        tabela.increments("codCli").primary().usingned().notNullable();
         tabela.string("nome");
         tabela.string("email");
     });
     await conexao.schema.createTable("vendas", tabela => {
-        tabela.increments("codVend");
+        tabela.increments("codVend").primary().usingned().notNullable();
         tabela.integer("quantidade");
         tabela.string("nome");
     });
     await conexao.schema.createTable("fornecedores", tabela => {
-        tabela.increments("codForn");
+        tabela.increments("codForn").primary().usingned().notNullable();
         tabela.string("nome");
         tabela.string("email");
     });
     await conexao.schema.createTable("funcionarios", tabela => {
-        tabela.increments("codFunc");
+        tabela.increments("codFunc").primary().usingned().notNullable();
         tabela.string("nome");
         tabela.string("email");
     });
